@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI少女 Unity 报错、HoneyCome 中文乱码与加载卡住、HS2 汉化位置和设置重置：电脑端排查笔记</title>
+<meta name="description" content="AI少女 Unity 报错、HoneyCome 中文乱码与加载卡住、HS2 汉化位置和设置重置：电脑端排查笔记">
+<link rel="canonical" href="https://wailianbot1.github.io/isillusion-com/ai-shoujo-unity-honeycome-hs2-paicha-20261225.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/isillusion-com/">资料笔记</a></p>
+<h1>AI少女 Unity 报错、HoneyCome 中文乱码与加载卡住、HS2 汉化位置和设置重置：电脑端排查笔记</h1>
+<p>本文为电脑端游戏安装与故障排查笔记，与 ILLUSION、ILLGAMES 无隶属关系。文中作品仅有 PC 版，没有手机版；本文不提供任何第三方下载链接。</p>
+<p>AI少女、HS2、HoneyCome 和 COM3D2 装好以后，新手最常遇到的问题集中在启动报错、汉化显示异常、加载卡住、补丁目录放错和设置被调乱这几类。多数情况与运行库、安装路径、插件版本或文件放置位置有关，按顺序排查通常不用重装。这篇按症状整理一次完整的排查顺序。</p>
+<h2>一、AI少女与 HS2 弹出 Unity 报错</h2>
+<p>AI少女或 HS2 启动时弹出 Unity 报错、崩溃窗口或者直接闪退，先看报错窗口提示的内容，再按下面顺序处理：</p>
+<ol><li>补齐 Microsoft Visual C++ 2015-2022 运行库和 DirectX 运行库，装完重启电脑。</li><li>更新显卡驱动，然后以管理员身份启动游戏。</li><li>把游戏放到纯英文短路径，例如 D:\AIGirl 或 D:\HS2，并确认压缩包解压完整。</li><li>配置文件异常时，先备份再重置配置文件，让游戏重新生成默认设置。</li><li>仍然报错时，用二分法逐批移出 BepInEx 插件，找出冲突的插件。</li></ol>
+<p>分步骤说明见 <a href="https://www.isillusion.com/guides-ai-shoujo-unity-error.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">AI少女与 HS2 Unity 报错崩溃排查</a>。</p>
+<h2>二、HoneyCome 汉化乱码或文字变成方框</h2>
+<p>HoneyCome 装了汉化后出现乱码、问号或方框，要先分清是文本编码问题还是缺少中文字体。</p>
+<ul><li>乱码或问号：多半是翻译文本编码不对，或者补丁没有覆盖到正确位置。</li><li>方框：多半是缺少中文字体，或者字体回退设置不正确。</li></ul>
+<p>排查顺序是：确认补丁覆盖位置正确；确认 BepInEx 正常加载；检查翻译文本编码；修复方框字体；如果是更新本体后乱码复发，再按更新后的顺序复查。详见 <a href="https://www.isillusion.com/guides-honeycome-chinese-garbled.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">HoneyCome 汉化乱码与方框修复</a>。</p>
+<h2>三、HoneyCome 一直卡加载进不去</h2>
+<p>HoneyCome 第一次启动时需要建立缓存，加载时间会比平时长。如果等待几分钟后能进入主菜单，一般不用处理。长时间没有进度、窗口显示未响应或加载中闪退时，依次检查：</p>
+<ol><li>安装路径是否为纯英文短路径，解压是否完整。</li><li>最近新增的插件与 MOD，先临时移出再逐批放回。</li><li>显卡驱动是否过旧。</li><li>缓存文件是否损坏，必要时清理缓存并重置设置。</li><li>运行库是否齐全。</li></ol>
+<p>工作室一直加载的情况，优先检查最近新增的工作室插件和场景资源。详见 <a href="https://www.isillusion.com/guides-honeycome-loading-stuck.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">HoneyCome 一直卡加载进不去的排查</a>。</p>
+<h2>四、HS2 汉化补丁放什么位置</h2>
+<p>HS2 汉化补丁装完仍是日文，常见原因是没有覆盖到游戏根目录，或者解压后多套了一层文件夹。</p>
+<ul><li>先找到含有游戏主程序的根目录。</li><li>覆盖之前备份原文件。</li><li>按补丁类型，把 BepInEx 插件和翻译文本放到对应层级。</li><li>启动一次后查看日志，确认翻译插件已经加载。</li><li>想恢复原版时，用覆盖前的备份还原即可。</li></ul>
+<p>详见 <a href="https://www.isillusion.com/guides-hs2-chinese-patch-location.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">HS2 汉化补丁放置位置说明</a>。</p>
+<h2>五、HS2 设置乱了怎么恢复初始状态</h2>
+<p>画面设置、按键或插件参数调乱以后，不必马上重装。先分清是哪一类设置出了问题：</p>
+<ol><li>备份整个 UserData 文件夹与插件配置文件。</li><li>画面与分辨率异常时，恢复默认设置或删除配置文件让游戏重新生成。</li><li>插件设置异常时，移出对应插件的配置文件，启动后会生成默认值。</li><li>游戏内选项与操作按键，在设置界面逐项改回默认。</li><li>工作室界面或场景异常时，先检查工作室相关插件。</li></ol>
+<p>详见 <a href="https://www.isillusion.com/guides-hs2-settings-reset.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">HS2 设置恢复初始状态的方法</a>。</p>
+<h2>六、COM3D2 的 MOD 放哪里</h2>
+<p>COM3D2 装了 MOD 却不生效，最常见的原因是放错文件夹。COM3D2 有 Sybaris 与 BepInEx 两种常见的插件加载方式，对应的插件目录不同；MOD 素材通常放在游戏根目录下的 Mod 文件夹。不要把 i社作品的目录习惯直接套到 COM3D2 上。路径对照见 <a href="https://www.isillusion.com/guides-com3d2-mod-folder.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">COM3D2 MOD 放置目录指南</a>。还在前作 CM3D2 与 COM3D2 之间选择的话，可以先看 <a href="https://www.isillusion.com/guides-com3d2-vs-cm3d2.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">COM3D2 和 CM3D2 的区别</a>。</p>
+<h2>七、工作室导入人物卡卡死或闪退</h2>
+<p>HS2、AI少女或 HoneyCome 的工作室在导入人物卡时卡死、无响应或直接闪退，按下面顺序排查：</p>
+<ol><li>检查人物卡依赖的 MOD 是否齐全。</li><li>排查损坏的 zipmod。</li><li>检查显存与内存占用，关闭其他占用资源的程序。</li><li>排查工作室插件冲突。</li><li>整理压缩包与素材，减少加载压力。</li></ol>
+<p>详见 <a href="https://www.isillusion.com/guides-ishe-studio-crash-fix.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">工作室导入人物卡卡死或闪退排查</a>。</p>
+<h2>八、选作参考与入口</h2>
+<p>想找相近作品的，可以横向比较 Room Girl、HoneyCome、AI少女、HS2 和 COM3D2 的玩法侧重、配置要求和 MOD 生态，见 <a href="https://www.isillusion.com/guides-hs2-similar-games.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">和 HS2、AI少女类似的电脑游戏对比</a>。想了解 illusion 与 ILLGAMES 的关系以及经典电脑作品的中文入口，见 <a href="https://www.isillusion.com/guides-ishe-history-illgames.html?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">ILLGAMES 后续新作与经典作品入口整理</a>。更多专题可以从 <a href="https://www.isillusion.com/?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">isillusion 中文指南首页</a> 按问题查找。</p>
+<p>如果多次手动打补丁仍然失败，可以前往 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=fabu&amp;utm_campaign=bl20261225">illusiong.com</a> 获取已经配好中文与运行环境的电脑端整合版本。访问外部页面较慢或连接不稳定时，可以使用 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1225">逍遥阁网络加速（xiaoyaog.com）</a>。</p>
+</body>
+</html>
