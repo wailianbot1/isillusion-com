@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HS2 汉化补丁放在哪一层、设置调乱怎么恢复，附 COM3D2 与相近作品的选择笔记</title>
+<meta name="description" content="HS2 汉化补丁放在哪一层、设置调乱怎么恢复，附 COM3D2 与相近作品的选择笔记">
+<link rel="canonical" href="https://wailianbot1.github.io/isillusion-com/hs2-hanhua-weizhi-shezhi-huifu-com3d2-xuanze-20261226.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/isillusion-com/">资料笔记</a></p>
+<h1>HS2 汉化补丁放在哪一层、设置调乱怎么恢复，附 COM3D2 与相近作品的选择笔记</h1>
+<p>本文为电脑端游戏安装与故障排查笔记，与 ILLUSION、ILLGAMES 无隶属关系。文中作品只有 PC（Windows 电脑）版，没有手机版；本文不提供任何第三方下载链接。</p>
+<p>HS2 装好以后，玩家常遇到两个和文件位置、配置有关的问题：汉化补丁装完游戏仍然显示日文，以及画面、按键或插件参数被调乱后不知道怎么恢复。这篇先讲这两个问题，再补充 COM3D2 与前作的区别，以及挑选相近作品时可以参考的几个方面。</p>
+<h2>一、HS2 汉化补丁应该放在哪一层</h2>
+<p>HS2 汉化补丁装完仍是日文，常见原因有两个：补丁没有覆盖到游戏根目录，或者解压后多套了一层文件夹。可以按下面顺序检查：</p>
+<ol><li>找到游戏根目录。根目录是含有游戏主程序的那一层，不是外面再套的文件夹。</li><li>覆盖之前先备份原文件，方便出问题时还原。</li><li>按补丁类型放置文件。翻译插件一般放在 BepInEx 的插件目录，翻译文本和字体文件按补丁说明放到对应位置。</li><li>启动一次游戏，查看 BepInEx 日志，确认翻译插件已经加载。</li><li>仍然是日文时，检查是否有多个汉化补丁互相覆盖，或者插件版本和游戏版本不匹配。</li></ol>
+<p>目录层级说明见 <a href="https://www.isillusion.com/guides-hs2-chinese-patch-location.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">HS2 汉化补丁放置位置与目录层级</a>。</p>
+<h2>二、HS2 设置调乱了怎么恢复</h2>
+<p>画面设置、按键或插件参数调乱以后，不必马上重装。建议按下面顺序恢复：</p>
+<ol><li>先备份整个 UserData 文件夹和插件配置文件，避免恢复过程中丢失存档。</li><li>恢复画面与分辨率。可以删除画面相关的配置文件，让游戏下次启动时重新生成默认设置。</li><li>恢复插件设置。在插件配置目录里找到对应插件的配置文件，删除或改回默认值。</li><li>恢复游戏内选项和操作按键。进入游戏设置界面，使用恢复默认的选项。</li><li>工作室界面或场景异常时，先检查工作室相关插件是否最近更新过。</li></ol>
+<p>具体做法见 <a href="https://www.isillusion.com/guides-hs2-settings-reset.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">HS2 设置恢复初始状态的方法</a>。</p>
+<h2>三、COM3D2 和 CM3D2 怎么选</h2>
+<p>COM3D2 是 CM3D2 的后续作品。CM3D2 发行更早，对电脑配置要求较低；COM3D2 在模型精度和功能上有提升，对显卡和内存要求更高。两代的存档、人物数据和 MOD 并不通用，安装时要确认文件对应的是哪一代。详细对比见 <a href="https://www.isillusion.com/guides-com3d2-vs-cm3d2.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">COM3D2 和 CM3D2 的区别说明</a>。</p>
+<p>如果决定玩 COM3D2，MOD 放置位置要特别注意。COM3D2 的插件目录和 MOD 素材目录与 i社作品不同，Sybaris 与 BepInEx 两种加载方式对应的文件夹也不一样，见 <a href="https://www.isillusion.com/guides-com3d2-mod-folder.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">COM3D2 MOD 与插件文件夹路径指南</a>。</p>
+<h2>四、挑选相近作品时看哪几个方面</h2>
+<p>想找和 HS2、AI少女玩法相近的电脑游戏，可以从捏人自由度、互动玩法、工作室功能、配置要求和 MOD 生态五个方面比较。喜欢细致捏脸和换装的，优先看捏人系统；喜欢摆场景拍画面的，关注工作室素材和插件支持；电脑配置一般的，先看推荐配置。横向比较见 <a href="https://www.isillusion.com/guides-hs2-similar-games.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">和 HS2、AI少女类似的 3D 捏人电脑游戏对比</a>。</p>
+<p>想了解 illusion 与 ILLGAMES 的作品关系，以及各代作品适用的插件和汉化方案，见 <a href="https://www.isillusion.com/guides-ishe-history-illgames.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">ILLGAMES 后续新作与经典作品入口整理</a>。</p>
+<h2>五、其他常见问题</h2>
+<ul><li>启动时弹出 Unity 报错或闪退：按运行库、显卡驱动、安装路径、配置文件和插件冲突的顺序排查，见 <a href="https://www.isillusion.com/guides-ai-shoujo-unity-error.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">AI少女与 HS2 Unity 报错排查</a>。</li><li>HoneyCome 汉化后乱码或文字变成方框：先分清编码问题和字体缺失，见 <a href="https://www.isillusion.com/guides-honeycome-chinese-garbled.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">HoneyCome 汉化乱码与方框修复</a>。</li><li>HoneyCome 一直停在加载界面：先判断是不是首次建立缓存较慢，再检查路径、插件、驱动、缓存和运行库，见 <a href="https://www.isillusion.com/guides-honeycome-loading-stuck.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">HoneyCome 一直卡加载进不去的排查</a>。</li><li>工作室导入人物卡时卡死或闪退：按依赖 MOD、损坏文件、显存内存和插件冲突的顺序排查，见 <a href="https://www.isillusion.com/guides-ishe-studio-crash-fix.html?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">工作室导入人物卡卡死或闪退排查</a>。</li></ul>
+<h2>六、排查前的通用准备</h2>
+<p>动手改文件之前，建议先做三件事。第一，把存档、人物卡和场景文件复制到其他磁盘。第二，记下最近安装过的插件、MOD 或补丁。第三，每次只改一处，改完启动一次确认结果。游戏最好放在纯英文短路径下，例如 D:\HS2，路径里有中文或特殊符号时，部分插件可能读取失败。</p>
+<p>如果多次手动处理仍然失败，可以前往 <a href="https://illusiong.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">illusiong.com</a> 查看已经配好中文与运行环境的电脑端整合版本。更多专题可以从 <a href="https://www.isillusion.com/?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=bl20261226">isillusion 中文指南首页</a> 按问题查找。访问外部页面时如果网络不稳定，可以使用 <a href="https://xiaoyaog.com/?utm_source=github&amp;utm_medium=backlink&amp;utm_campaign=yx1226">逍遥阁网络加速（xiaoyaog.com）</a>。</p>
+<p>本文为玩家个人整理，与 ILLUSION、ILLGAMES 无隶属关系；以上作品只有 PC（Windows 电脑）版，没有手机版。</p>
+</body>
+</html>
